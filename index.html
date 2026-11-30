@@ -2082,6 +2082,12 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
   }
 }
 </style>
+<style>
+#pgPCP :is(#pcpAddTop,#pcpAddBottom){background:#137342;color:white;border:1px solid #137342;font-weight:700}
+#pgPCP :is(#pcpAddTop,#pcpAddBottom):hover{background:#0c5832}
+#pgPCP #pcpClearAll{background:#fff4f3;color:#922125;border:1px solid #bb5658}
+#pgPCP #pcpClearAll:hover{background:#ffe3df}
+</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -2374,7 +2380,8 @@ window.transbordoAccess = new Promise(function (unlock) {
             <p>Escolha a peça e informe quantas caixas e quantos colaboradores haverá em cada posto. O tempo é calculado automaticamente.</p>
           </div>
           <div class="pcp-heading-actions">
-            <button type="button" class="btn btn-ghost" id="pcpAddTop"><svg class="pcp-btn-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Adicionar linha</button>
+            <button type="button" class="btn btn-ghost" id="pcpAddTop"><svg class="pcp-btn-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Adicionar novo item PCP</button>
+            <button type="button" class="btn btn-ghost" id="pcpClearAll">Excluir tudo do PCP</button>
             <button type="button" class="btn btn-primary" id="pcpPdf"><svg class="pcp-btn-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gerar PDF</span></button>
           </div>
         </div>
@@ -2407,7 +2414,7 @@ window.transbordoAccess = new Promise(function (unlock) {
               <tbody id="pcpRows"></tbody>
             </table>
           </div>
-          <button type="button" class="pcp-add-row" id="pcpAddBottom"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Adicionar outra peça</button>
+          <button type="button" class="pcp-add-row" id="pcpAddBottom"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Adicionar novo item PCP</button>
         </section>
 
         <div class="pcp-under-table">
@@ -5839,6 +5846,28 @@ window.transbordoAccess.then(function startTransbordo(){
     if(document.body.dataset.page==="pcp"){var logo=document.querySelector(".ed-top .logo-img");if(logo){if(logo.getAttribute("src")!=="./assets/sese-logo.png")logo.src="./assets/sese-logo.png";logo.alt="SESÉ";}}
     peopleRefresh();
   }
+  function pcpClearAll(){
+    if(!pcpPlan)return;
+    var rows=pcpPlan.rows;
+    var count=rows.filter(function(row){
+      return pcpResolve(row).active || row.sourcePieces || row.priority || row.simultaneous ||
+        row.stations.some(function(st){return st.people.some(Boolean);});
+    }).length;
+    var message="Excluir todo o planejamento do PCP?\n\nItens preenchidos: "+count+
+      ". As linhas, a identificação e o responsável serão limpos e a data voltará para hoje."+
+      "\n\nOs cadastros e o histórico serão mantidos. Cronômetros em andamento continuam disponíveis para Stop.";
+    if(!window.confirm(message))return;
+    pcpPlan.rows=[pcpBlankRow()];
+    pcpPlan.reference="";
+    pcpPlan.responsible="";
+    pcpPlan.date=pcpToday();
+    pcpChanged=true;
+    pcpMetaIntoInputs();
+    pcpRenderRows();
+    pcpSave();
+    el("pcpAddTop").focus();
+    toast("Planejamento do PCP limpo.");
+  }
   function pcpAdd(){
     var row=pcpBlankRow();pcpPlan.rows.push(row);var tr=pcpNodeRow(row,pcpPlan.rows.length-1);el("pcpRows").appendChild(tr);pcpRefresh();pcpQueueSave();tr.querySelector('[data-pcp="code"]').focus();tr.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
@@ -6264,6 +6293,7 @@ window.transbordoAccess.then(function startTransbordo(){
     window.addEventListener("offline",function(){execReady=false;execPaint();});
     window.addEventListener("online",runFlush);
     peopleBoot();dashBoot();var raw;try{raw=JSON.parse(localStorage.getItem(PCP_KEY)||"null");}catch(e){}pcpPlan=pcpNormalize(raw);pcpReady=true;pcpMetaIntoInputs();pcpRenderRows();pcpRefresh();
+    el("pcpClearAll").addEventListener("click",pcpClearAll);
     el("pcpAddTop").addEventListener("click",pcpAdd);el("pcpAddBottom").addEventListener("click",pcpAdd);
     [["pcpDate","date"],["pcpRef","reference"]].forEach(function(pair){el(pair[0]).addEventListener("input",function(){pcpPlan[pair[1]]=this.value;pcpQueueSave();});});
     bindPeopleSearch(el("pcpResponsible"),el("pcpResponsibleResults"),()=>pcpPlan.responsible||"",function(person){

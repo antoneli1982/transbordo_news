@@ -2053,10 +2053,12 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
   .pcp-piece-copy{min-width:0;flex:1}
   #pgPCP .pcp-priority-cell{display:none}
   .pcp-piece-actions{display:flex;align-items:center;gap:8px;flex:none}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn{padding:0;width:44px;height:48px;background:transparent;border:0;color:var(--muted);border-radius:8px}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn svg{width:38px;height:38px}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn span{display:none}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true] svg{fill:#bd322a;stroke:white;background:#bd322a;clip-path:polygon(50% 6%,96% 90%,4% 90%);color:white}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:66px;padding:4px 14px 4px 8px;border:2px solid #ca2632;border-radius:10px;background:#fff4f4;color:#a31825;font:800 17px/1.1 var(--sans)}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn svg{width:54px;height:54px;color:#c91d2c}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn span{display:block}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true]{background:#ba1424;color:#fff;border-color:#ff8a94}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true] svg{color:white}
+  @media(max-width:680px){#pgPCP .pcp-piece-actions .pcp-priority-btn{flex-direction:column;gap:2px;padding:4px 6px;font-size:13px} #pgPCP .pcp-piece-actions{gap:6px}}
   #pgPCP .pcp-run-btn,.pcp-run-btn[data-start]{position:relative;display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;margin:8px 0 0;padding:0;border-radius:50%;border:3px double currentColor;background:#166442;color:white;cursor:pointer;font:700 14px/1.15 var(--sans)}
   #pgPCP .pcp-run-btn[data-running=true],.pcp-run-btn[data-running=true][data-start]{background:#9d3333}
   .pcp-run-btn::before{content:"";position:absolute;top:-8px;left:calc(50% - 7px);width:14px;height:6px;background:#778493;border-radius:2px}
@@ -5758,7 +5760,7 @@ window.transbordoAccess.then(function startTransbordo(){
     tr.classList.toggle("pcp-priority",priority);button.setAttribute("aria-pressed",String(priority));
     button.setAttribute("aria-label",(priority?"Remover prioridade da":"Marcar prioridade na")+" linha "+(index+1));
     button.title=priority?"Remover prioridade":"Marcar como prioridade";
-    button.querySelector("span").textContent=priority?"Prioridade marcada":"Marcar prioridade";
+    button.querySelector("span").textContent=priority?"PRIORIDADE ATIVA":"PRIORIDADE";
     tr.querySelector(".pcp-priority-hint").textContent=priority?"Prioridade ativa":"Clique para marcar";
     tr.querySelector(".pcp-remove").setAttribute("aria-label","Remover linha "+(index+1));
     Object.keys(inputNames).forEach(function(k){tr.querySelector('[data-pcp="'+k+'"]').setAttribute("aria-label",inputNames[k]+", linha "+(index+1));});

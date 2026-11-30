@@ -2088,6 +2088,17 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
 #pgPCP #pcpClearAll{background:#fff4f3;color:#922125;border:1px solid #bb5658}
 #pgPCP #pcpClearAll:hover{background:#ffe3df}
 </style>
+<style>
+#edNav .nav-label{display:grid;gap:2px;line-height:1.15}
+#edNav .nav-label small{font-size:.8em;font-weight:500;overflow-wrap:anywhere}
+#navLanguages{position:relative;color:var(--ink);font:600 13px var(--sans)}
+#navLanguages summary,#navLanguages label,#navLanguageCurrent{display:flex;align-items:center;gap:6px}
+#navLanguages summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--card)}
+#navLanguages summary::-webkit-details-marker{display:none}
+#navLanguages fieldset{position:absolute;z-index:50;right:0;top:100%;min-width:180px;margin:4px 0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);box-shadow:0 4px 16px #0003}
+#navLanguages legend{background:var(--card,#fff);padding:2px 6px}
+#navLanguages label{cursor:pointer;padding:7px 2px}#navLanguages small{font-weight:400}
+</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -2190,15 +2201,16 @@ window.transbordoAccess = new Promise(function (unlock) {
       <span class="sub">Gestão de<br>Transbordo</span>
     </div>
     <nav class="ed-nav" id="edNav" aria-label="Navegação principal">
-      <button type="button" class="ed-tab" data-page="colaboradores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 0 0 0-6M18 14a5 5 0 0 1 3 5v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Colaboradores</button>
-      <button type="button" class="ed-tab" data-page="pcp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 9v11" stroke="currentColor" stroke-width="1.7"/></svg><span>PCP · Planejamento</span></button>
-      <button type="button" class="ed-tab" data-page="historico">Histórico</button>
-      <button type="button" class="ed-tab" data-page="dash"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19V11M10 19V5M15 19v-6M20 19v-9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Dashboard</button><button type="button" class="ed-tab" data-page="cadastro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16M4 12h16M4 18.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cadastro de embalagem</span></button>
-      <button type="button" class="ed-tab" data-page="lista"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="12.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="12.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/></svg><span>Embalagens cadastradas</span><span class="tc" id="navCount">0</span></button>
-      <button type="button" class="ed-tab" data-page="obsoletas">Peças obsoletas</button>
-      <button type="button" class="ed-tab" data-page="tv" id="btnTv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Modo TV</button>
+      <button type="button" class="ed-tab" data-page="colaboradores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 0 0 0-6M18 14a5 5 0 0 1 3 5v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="nav-label">Colaboradores<small lang="en" data-translation="colaboradores">Employees</small></span></button>
+      <button type="button" class="ed-tab" data-page="pcp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 9v11" stroke="currentColor" stroke-width="1.7"/></svg><span class="nav-label">PCP · Planejamento<small lang="en" data-translation="pcp">Production planning</small></span></button>
+      <button type="button" class="ed-tab" data-page="historico"><span class="nav-label">Histórico<small lang="en" data-translation="historico">History</small></span></button>
+      <button type="button" class="ed-tab" data-page="dash"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19V11M10 19V5M15 19v-6M20 19v-9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="nav-label">Dashboard<small lang="en" data-translation="dash">Dashboard</small></span></button><button type="button" class="ed-tab" data-page="cadastro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16M4 12h16M4 18.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="nav-label">Cadastro de embalagem<small lang="en" data-translation="cadastro">Register packaging</small></span></button>
+      <button type="button" class="ed-tab" data-page="lista"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="12.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="12.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/></svg><span class="nav-label">Embalagens cadastradas<small lang="en" data-translation="lista">Registered packaging</small></span><span class="tc" id="navCount">0</span></button>
+      <button type="button" class="ed-tab" data-page="obsoletas"><span class="nav-label">Peças obsoletas<small lang="en" data-translation="obsoletas">Obsolete parts</small></span></button>
+      <button type="button" class="ed-tab" data-page="tv" id="btnTv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Modo TV<small lang="en" data-translation="tv">TV mode</small></span></button>
     </nav>
     <div class="ed-actions">
+<details id="navLanguages"><summary aria-label="Escolher segunda língua"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#009739"/><path d="M2 10 15 2 28 10 15 18Z" fill="#ffdf00"/><circle cx="15" cy="10" r="5" fill="#002776"/><path d="M10.5 8.5q5 0 9 4" fill="none" stroke="white"/></svg><span aria-hidden="true">+</span><span id="navLanguageCurrent"></span> ▾</summary><fieldset><legend>Segunda língua</legend><label><input type="radio" name="navLanguage" value="en" checked><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="white"/><rect y="0" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="3.076923076923077" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="6.153846153846154" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="9.23076923076923" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="12.307692307692308" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="15.384615384615385" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="18.46153846153846" width="30" height="1.5384615384615385" fill="#b31942"/><rect width="13" height="10.8" fill="#0a3161"/><circle cx="1" cy="1" r=".46" fill="white"/><circle cx="2.08" cy="2.05" r=".46" fill="white"/><circle cx="3.16" cy="1" r=".46" fill="white"/><circle cx="4.24" cy="2.05" r=".46" fill="white"/><circle cx="5.32" cy="1" r=".46" fill="white"/><circle cx="6.4" cy="2.05" r=".46" fill="white"/><circle cx="7.48" cy="1" r=".46" fill="white"/><circle cx="8.56" cy="2.05" r=".46" fill="white"/><circle cx="9.64" cy="1" r=".46" fill="white"/><circle cx="10.72" cy="2.05" r=".46" fill="white"/><circle cx="11.8" cy="1" r=".46" fill="white"/><circle cx="1" cy="3.1" r=".46" fill="white"/><circle cx="2.08" cy="4.15" r=".46" fill="white"/><circle cx="3.16" cy="3.1" r=".46" fill="white"/><circle cx="4.24" cy="4.15" r=".46" fill="white"/><circle cx="5.32" cy="3.1" r=".46" fill="white"/><circle cx="6.4" cy="4.15" r=".46" fill="white"/><circle cx="7.48" cy="3.1" r=".46" fill="white"/><circle cx="8.56" cy="4.15" r=".46" fill="white"/><circle cx="9.64" cy="3.1" r=".46" fill="white"/><circle cx="10.72" cy="4.15" r=".46" fill="white"/><circle cx="11.8" cy="3.1" r=".46" fill="white"/><circle cx="1" cy="5.2" r=".46" fill="white"/><circle cx="2.08" cy="6.25" r=".46" fill="white"/><circle cx="3.16" cy="5.2" r=".46" fill="white"/><circle cx="4.24" cy="6.25" r=".46" fill="white"/><circle cx="5.32" cy="5.2" r=".46" fill="white"/><circle cx="6.4" cy="6.25" r=".46" fill="white"/><circle cx="7.48" cy="5.2" r=".46" fill="white"/><circle cx="8.56" cy="6.25" r=".46" fill="white"/><circle cx="9.64" cy="5.2" r=".46" fill="white"/><circle cx="10.72" cy="6.25" r=".46" fill="white"/><circle cx="11.8" cy="5.2" r=".46" fill="white"/><circle cx="1" cy="7.300000000000001" r=".46" fill="white"/><circle cx="2.08" cy="8.350000000000001" r=".46" fill="white"/><circle cx="3.16" cy="7.300000000000001" r=".46" fill="white"/><circle cx="4.24" cy="8.350000000000001" r=".46" fill="white"/><circle cx="5.32" cy="7.300000000000001" r=".46" fill="white"/><circle cx="6.4" cy="8.350000000000001" r=".46" fill="white"/><circle cx="7.48" cy="7.300000000000001" r=".46" fill="white"/><circle cx="8.56" cy="8.350000000000001" r=".46" fill="white"/><circle cx="9.64" cy="7.300000000000001" r=".46" fill="white"/><circle cx="10.72" cy="8.350000000000001" r=".46" fill="white"/><circle cx="11.8" cy="7.300000000000001" r=".46" fill="white"/><circle cx="1" cy="9.4" r=".46" fill="white"/><circle cx="2.08" cy="10.450000000000001" r=".46" fill="white"/><circle cx="3.16" cy="9.4" r=".46" fill="white"/><circle cx="4.24" cy="10.450000000000001" r=".46" fill="white"/><circle cx="5.32" cy="9.4" r=".46" fill="white"/><circle cx="6.4" cy="10.450000000000001" r=".46" fill="white"/></svg><span>Inglês <small lang="en">English</small></span></label><label><input type="radio" name="navLanguage" value="es"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#aa151b"/><rect width="30" height="10" y="5" fill="#f1bf00"/></svg><span>Espanhol <small lang="es">Español</small></span></label><label><input type="radio" name="navLanguage" value="de"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20"/><rect width="30" height="13.33" y="6.67" fill="#d00"/><rect width="30" height="6.67" y="13.33" fill="#ffce00"/></svg><span>Alemão <small lang="de">Deutsch</small></span></label><label><input type="radio" name="navLanguage" value="zh-Hans"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><path d="m5 2 1 2.4h2.6L6.5 6l.8 2.5L5 7l-2.3 1.5.8-2.5-2.1-1.6H4Z"/><text x="8" y="4" font-size="4">★</text><text x="10" y="6" font-size="4">★</text><text x="10" y="9" font-size="4">★</text><text x="8" y="11" font-size="4">★</text></g></svg><span>Mandarim <small lang="zh-Hans">中文</small></span></label></fieldset></details>
       <span class="saved" id="saved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Salvo</span>
       <div class="calc-wrap">
         <button type="button" class="btn btn-ghost btn-sm" id="btnCalc" title="Calculadora" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.5" width="16" height="19" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 6.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.8" cy="11" r=".9" fill="currentColor"/><circle cx="12" cy="11" r=".9" fill="currentColor"/><circle cx="16.2" cy="11" r=".9" fill="currentColor"/><circle cx="7.8" cy="14.6" r=".9" fill="currentColor"/><circle cx="12" cy="14.6" r=".9" fill="currentColor"/><circle cx="16.2" cy="14.6" r=".9" fill="currentColor"/><circle cx="7.8" cy="18.2" r=".9" fill="currentColor"/><circle cx="12" cy="18.2" r=".9" fill="currentColor"/><circle cx="16.2" cy="18.2" r=".9" fill="currentColor"/></svg>Calculadora</button>
@@ -6802,6 +6814,86 @@ var PCP_PDF_FONTS={"regular":{"name":"BitstreamVeraSans-Roman","data":"AAEAAAARA
   if(!navigator.onLine)showOffline();
   if(document.readyState === "complete")autoGrowAll();
 });
+</script>
+<script>
+(function(){
+  const menu = document.getElementById("navLanguages");
+  const options = Array.from(menu.querySelectorAll("input"));
+  const translations = {
+  "colaboradores": [
+    "Employees",
+    "Colaboradores",
+    "Mitarbeitende",
+    "员工"
+  ],
+  "pcp": [
+    "Production planning",
+    "Planificación de producción",
+    "Produktionsplanung",
+    "生产计划"
+  ],
+  "historico": [
+    "History",
+    "Historial",
+    "Verlauf",
+    "历史记录"
+  ],
+  "dash": [
+    "Dashboard",
+    "Panel de control",
+    "Übersicht",
+    "数据看板"
+  ],
+  "cadastro": [
+    "Register packaging",
+    "Registrar embalaje",
+    "Verpackung erfassen",
+    "包装登记"
+  ],
+  "lista": [
+    "Registered packaging",
+    "Embalajes registrados",
+    "Erfasste Verpackungen",
+    "已登记包装"
+  ],
+  "obsoletas": [
+    "Obsolete parts",
+    "Piezas obsoletas",
+    "Veraltete Teile",
+    "停用零件"
+  ],
+  "tv": [
+    "TV mode",
+    "Modo TV",
+    "TV-Modus",
+    "电视模式"
+  ]
+};
+  const key = "transbordo.nav.secondLanguage";
+  function selectLanguage(option){
+    const index = options.indexOf(option);
+    option.checked = true;
+    const flag = option.parentElement.querySelector("svg").cloneNode(true);
+    document.getElementById("navLanguageCurrent").replaceChildren(flag);
+    menu.querySelector("summary").setAttribute("aria-label","Escolher segunda língua. Atual: " + option.parentElement.innerText.trim());
+    document.querySelectorAll("#edNav [data-translation]").forEach(function(label){
+      label.lang = option.value;
+      label.textContent = translations[label.dataset.translation][index];
+    });
+  }
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  selectLanguage(options.find(option => option.value === saved) || options[0]);
+  menu.addEventListener("change",function(event){
+    if(!options.includes(event.target)) return;
+    selectLanguage(event.target);
+    try { localStorage.setItem(key,event.target.value); } catch {}
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+  document.addEventListener("click",event => { if(menu.open && !menu.contains(event.target)) menu.open=false; });
+  menu.addEventListener("keydown",event => { if(event.key==="Escape"){menu.open=false;menu.querySelector("summary").focus();} });
+})();
 </script>
 </body>
 </html>

@@ -2102,6 +2102,7 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
 #navLanguages legend{background:var(--card,#fff);padding:2px 6px}
 #navLanguages label{cursor:pointer;padding:7px 2px}#navLanguages small{font-weight:400}
 </style>
+<style>#display #navLanguages{flex:0 0 auto;z-index:5}#display #navLanguages fieldset{position:absolute;top:100%;right:0;background:var(--card,#fff)}#navLanguageCurrent{white-space:nowrap}</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -2203,7 +2204,7 @@ window.transbordoAccess = new Promise(function (unlock) {
       <span class="logo-slot" data-logo><img class="logo logo-img" width="406" height="124" src="./assets/sese-logo.png" alt="SESÉ"></span>
       <span class="sub">Gestão de<br>Transbordo</span>
     </div>
-    <details id="navLanguages"><summary aria-label="Escolher segunda língua"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#009739"/><path d="M2 10 15 2 28 10 15 18Z" fill="#ffdf00"/><circle cx="15" cy="10" r="5" fill="#002776"/><path d="M10.5 8.5q5 0 9 4" fill="none" stroke="white"/></svg><span aria-hidden="true">+</span><span id="navLanguageCurrent"></span> ▾</summary><fieldset><legend>Segunda língua</legend><label><input type="radio" name="navLanguage" value="en" checked><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="white"/><rect y="0" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="3.076923076923077" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="6.153846153846154" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="9.23076923076923" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="12.307692307692308" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="15.384615384615385" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="18.46153846153846" width="30" height="1.5384615384615385" fill="#b31942"/><rect width="13" height="10.8" fill="#0a3161"/><circle cx="1" cy="1" r=".46" fill="white"/><circle cx="2.08" cy="2.05" r=".46" fill="white"/><circle cx="3.16" cy="1" r=".46" fill="white"/><circle cx="4.24" cy="2.05" r=".46" fill="white"/><circle cx="5.32" cy="1" r=".46" fill="white"/><circle cx="6.4" cy="2.05" r=".46" fill="white"/><circle cx="7.48" cy="1" r=".46" fill="white"/><circle cx="8.56" cy="2.05" r=".46" fill="white"/><circle cx="9.64" cy="1" r=".46" fill="white"/><circle cx="10.72" cy="2.05" r=".46" fill="white"/><circle cx="11.8" cy="1" r=".46" fill="white"/><circle cx="1" cy="3.1" r=".46" fill="white"/><circle cx="2.08" cy="4.15" r=".46" fill="white"/><circle cx="3.16" cy="3.1" r=".46" fill="white"/><circle cx="4.24" cy="4.15" r=".46" fill="white"/><circle cx="5.32" cy="3.1" r=".46" fill="white"/><circle cx="6.4" cy="4.15" r=".46" fill="white"/><circle cx="7.48" cy="3.1" r=".46" fill="white"/><circle cx="8.56" cy="4.15" r=".46" fill="white"/><circle cx="9.64" cy="3.1" r=".46" fill="white"/><circle cx="10.72" cy="4.15" r=".46" fill="white"/><circle cx="11.8" cy="3.1" r=".46" fill="white"/><circle cx="1" cy="5.2" r=".46" fill="white"/><circle cx="2.08" cy="6.25" r=".46" fill="white"/><circle cx="3.16" cy="5.2" r=".46" fill="white"/><circle cx="4.24" cy="6.25" r=".46" fill="white"/><circle cx="5.32" cy="5.2" r=".46" fill="white"/><circle cx="6.4" cy="6.25" r=".46" fill="white"/><circle cx="7.48" cy="5.2" r=".46" fill="white"/><circle cx="8.56" cy="6.25" r=".46" fill="white"/><circle cx="9.64" cy="5.2" r=".46" fill="white"/><circle cx="10.72" cy="6.25" r=".46" fill="white"/><circle cx="11.8" cy="5.2" r=".46" fill="white"/><circle cx="1" cy="7.300000000000001" r=".46" fill="white"/><circle cx="2.08" cy="8.350000000000001" r=".46" fill="white"/><circle cx="3.16" cy="7.300000000000001" r=".46" fill="white"/><circle cx="4.24" cy="8.350000000000001" r=".46" fill="white"/><circle cx="5.32" cy="7.300000000000001" r=".46" fill="white"/><circle cx="6.4" cy="8.350000000000001" r=".46" fill="white"/><circle cx="7.48" cy="7.300000000000001" r=".46" fill="white"/><circle cx="8.56" cy="8.350000000000001" r=".46" fill="white"/><circle cx="9.64" cy="7.300000000000001" r=".46" fill="white"/><circle cx="10.72" cy="8.350000000000001" r=".46" fill="white"/><circle cx="11.8" cy="7.300000000000001" r=".46" fill="white"/><circle cx="1" cy="9.4" r=".46" fill="white"/><circle cx="2.08" cy="10.450000000000001" r=".46" fill="white"/><circle cx="3.16" cy="9.4" r=".46" fill="white"/><circle cx="4.24" cy="10.450000000000001" r=".46" fill="white"/><circle cx="5.32" cy="9.4" r=".46" fill="white"/><circle cx="6.4" cy="10.450000000000001" r=".46" fill="white"/></svg><span>Inglês <small lang="en">English</small></span></label><label><input type="radio" name="navLanguage" value="es"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#aa151b"/><rect width="30" height="10" y="5" fill="#f1bf00"/></svg><span>Espanhol <small lang="es">Español</small></span></label><label><input type="radio" name="navLanguage" value="de"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20"/><rect width="30" height="13.33" y="6.67" fill="#d00"/><rect width="30" height="6.67" y="13.33" fill="#ffce00"/></svg><span>Alemão <small lang="de">Deutsch</small></span></label><label><input type="radio" name="navLanguage" value="zh-Hans"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><path d="m5 2 1 2.4h2.6L6.5 6l.8 2.5L5 7l-2.3 1.5.8-2.5-2.1-1.6H4Z"/><text x="8" y="4" font-size="4">★</text><text x="10" y="6" font-size="4">★</text><text x="10" y="9" font-size="4">★</text><text x="8" y="11" font-size="4">★</text></g></svg><span>Mandarim <small lang="zh-Hans">中文</small></span></label></fieldset></details>
+    <details id="navLanguages"><summary aria-label="Escolher segunda língua"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#009739"/><path d="M2 10 15 2 28 10 15 18Z" fill="#ffdf00"/><circle cx="15" cy="10" r="5" fill="#002776"/><path d="M10.5 8.5q5 0 9 4" fill="none" stroke="white"/></svg><span aria-hidden="true">+</span><span id="navLanguageCurrent"></span> ▾</summary><fieldset><legend>Segunda língua</legend><label><input type="radio" name="navLanguage" value="en" checked><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="white"/><rect y="0" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="3.076923076923077" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="6.153846153846154" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="9.23076923076923" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="12.307692307692308" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="15.384615384615385" width="30" height="1.5384615384615385" fill="#b31942"/><rect y="18.46153846153846" width="30" height="1.5384615384615385" fill="#b31942"/><rect width="13" height="10.8" fill="#0a3161"/><circle cx="1" cy="1" r=".46" fill="white"/><circle cx="2.08" cy="2.05" r=".46" fill="white"/><circle cx="3.16" cy="1" r=".46" fill="white"/><circle cx="4.24" cy="2.05" r=".46" fill="white"/><circle cx="5.32" cy="1" r=".46" fill="white"/><circle cx="6.4" cy="2.05" r=".46" fill="white"/><circle cx="7.48" cy="1" r=".46" fill="white"/><circle cx="8.56" cy="2.05" r=".46" fill="white"/><circle cx="9.64" cy="1" r=".46" fill="white"/><circle cx="10.72" cy="2.05" r=".46" fill="white"/><circle cx="11.8" cy="1" r=".46" fill="white"/><circle cx="1" cy="3.1" r=".46" fill="white"/><circle cx="2.08" cy="4.15" r=".46" fill="white"/><circle cx="3.16" cy="3.1" r=".46" fill="white"/><circle cx="4.24" cy="4.15" r=".46" fill="white"/><circle cx="5.32" cy="3.1" r=".46" fill="white"/><circle cx="6.4" cy="4.15" r=".46" fill="white"/><circle cx="7.48" cy="3.1" r=".46" fill="white"/><circle cx="8.56" cy="4.15" r=".46" fill="white"/><circle cx="9.64" cy="3.1" r=".46" fill="white"/><circle cx="10.72" cy="4.15" r=".46" fill="white"/><circle cx="11.8" cy="3.1" r=".46" fill="white"/><circle cx="1" cy="5.2" r=".46" fill="white"/><circle cx="2.08" cy="6.25" r=".46" fill="white"/><circle cx="3.16" cy="5.2" r=".46" fill="white"/><circle cx="4.24" cy="6.25" r=".46" fill="white"/><circle cx="5.32" cy="5.2" r=".46" fill="white"/><circle cx="6.4" cy="6.25" r=".46" fill="white"/><circle cx="7.48" cy="5.2" r=".46" fill="white"/><circle cx="8.56" cy="6.25" r=".46" fill="white"/><circle cx="9.64" cy="5.2" r=".46" fill="white"/><circle cx="10.72" cy="6.25" r=".46" fill="white"/><circle cx="11.8" cy="5.2" r=".46" fill="white"/><circle cx="1" cy="7.300000000000001" r=".46" fill="white"/><circle cx="2.08" cy="8.350000000000001" r=".46" fill="white"/><circle cx="3.16" cy="7.300000000000001" r=".46" fill="white"/><circle cx="4.24" cy="8.350000000000001" r=".46" fill="white"/><circle cx="5.32" cy="7.300000000000001" r=".46" fill="white"/><circle cx="6.4" cy="8.350000000000001" r=".46" fill="white"/><circle cx="7.48" cy="7.300000000000001" r=".46" fill="white"/><circle cx="8.56" cy="8.350000000000001" r=".46" fill="white"/><circle cx="9.64" cy="7.300000000000001" r=".46" fill="white"/><circle cx="10.72" cy="8.350000000000001" r=".46" fill="white"/><circle cx="11.8" cy="7.300000000000001" r=".46" fill="white"/><circle cx="1" cy="9.4" r=".46" fill="white"/><circle cx="2.08" cy="10.450000000000001" r=".46" fill="white"/><circle cx="3.16" cy="9.4" r=".46" fill="white"/><circle cx="4.24" cy="10.450000000000001" r=".46" fill="white"/><circle cx="5.32" cy="9.4" r=".46" fill="white"/><circle cx="6.4" cy="10.450000000000001" r=".46" fill="white"/></svg><span>Inglês <small lang="en">English</small></span></label><label><input type="radio" name="navLanguage" value="es"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#aa151b"/><rect width="30" height="10" y="5" fill="#f1bf00"/></svg><span>Espanhol <small lang="es">Español</small></span></label><label><input type="radio" name="navLanguage" value="de"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20"/><rect width="30" height="13.33" y="6.67" fill="#d00"/><rect width="30" height="6.67" y="13.33" fill="#ffce00"/></svg><span>Alemão <small lang="de">Deutsch</small></span></label><label><input type="radio" name="navLanguage" value="zh-Hans"><svg aria-hidden="true" viewBox="0 0 30 20" width="23" height="16"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><path d="m5 2 1 2.4h2.6L6.5 6l.8 2.5L5 7l-2.3 1.5.8-2.5-2.1-1.6H4Z"/><text x="8" y="4" font-size="4">★</text><text x="10" y="6" font-size="4">★</text><text x="10" y="9" font-size="4">★</text><text x="8" y="11" font-size="4">★</text></g></svg><span>Mandarim <small lang="zh-Hans">中文</small></span></label><label><input type="radio" name="navLanguage" value="all"><span aria-hidden="true">↻</span><span>Todas <small>10 s por idioma</small></span></label></fieldset></details>
     <nav class="ed-nav" id="edNav" aria-label="Navegação principal">
       <button type="button" class="ed-tab" data-page="colaboradores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 0 0 0-6M18 14a5 5 0 0 1 3 5v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="nav-label">Colaboradores<small lang="en" data-translation="colaboradores">Employees</small></span></button>
       <button type="button" class="ed-tab" data-page="pcp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 9v11" stroke="currentColor" stroke-width="1.7"/></svg><span class="nav-label">PCP · Planejamento<small lang="en" data-translation="pcp">Production planning</small></span></button>
@@ -2673,17 +2674,17 @@ window.transbordoAccess = new Promise(function (unlock) {
 
     <header class="d-header">
       <div class="d-brand"><span class="logo-slot" data-logo><img class="logo logo-img" width="406" height="124" src="./assets/sese-logo.png" alt="SESÉ"></span><span class="d-app bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span id="d-app">Controle de Transbordo</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span id="d-app-en"></span></span></span><span class="d-loc"><span class="d-loc-city">São Carlos</span><span class="d-loc-sep">·</span><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span class="d-loc-clock" id="d-clock"></span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span class="d-loc-clock-en" id="d-clock-en"></span></span></span></span></div>
-      <div class="d-hright"><span class="d-count"><b id="d-count">0</b> <span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span id="d-count-label">ITENS DO PCP</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span id="d-count-label-en">PCP ITEMS</span></span></span></span>          <button class="mtm-card" id="d-mtmBtn" hidden title="Abrir MTM / Open MTM">
+      <div class="d-hright"><span class="d-count"><b id="d-count">0</b> <span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span id="d-count-label">ITENS DO PCP</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span id="d-count-label-en" data-tv-label="PCP ITEMS">PCP ITEMS</span></span></span></span>          <button class="mtm-card" id="d-mtmBtn" hidden title="Abrir MTM / Open MTM">
             <span class="mtm-card-top"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v12.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-17a.5.5 0 0 1 .5-.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>MTM</span>
             <div class="mtm-card-view" id="d-mtmThumb"></div>
-            <span class="mtm-card-cta bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Abrir</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Open</span></span></span>
-          </button><span class="priority-alert" id="d-priority" role="status" aria-label="Item prioritário" hidden><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span>PRIORIDADE</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span>PRIORITY</span></span></span></span><span class="d-status"><i></i><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span id="d-status">Em operação</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span id="d-status-en"></span></span></span></span><button type="button" class="theme-tv-toggle" data-theme-toggle title="Usar tela clara" aria-label="Usar tela clara"><span aria-hidden="true">☀</span></button><button class="edit-fab" id="editFab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10 6 4 12l6 6M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span>SAIR DO MODO TV</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span>EXIT TV MODE</span></span></span></button></div>
+            <span class="mtm-card-cta bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Abrir</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Open">Open</span></span></span>
+          </button><span class="priority-alert" id="d-priority" role="status" aria-label="Item prioritário" hidden><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span>PRIORIDADE</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span data-tv-label="PRIORITY">PRIORITY</span></span></span></span><span class="d-status"><i></i><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span id="d-status">Em operação</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span id="d-status-en"></span></span></span></span><button type="button" class="theme-tv-toggle" data-theme-toggle title="Usar tela clara" aria-label="Usar tela clara"><span aria-hidden="true">☀</span></button><button class="edit-fab" id="editFab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10 6 4 12l6 6M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bi"><span class="bi-pt"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#009B3A"/><polygon points="10,2 18,7 10,12 2,7" fill="#FEDF00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/></svg><span>SAIR DO MODO TV</span></span><span class="bi-en"><svg class="flag" width="14" height="10" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="1.5" fill="#B22234"/><g fill="#fff"><rect y="1.08" width="20" height="1.08"/><rect y="3.23" width="20" height="1.08"/><rect y="5.38" width="20" height="1.08"/><rect y="7.54" width="20" height="1.08"/><rect y="9.69" width="20" height="1.08"/><rect y="11.85" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3C3B6E" rx="1"/></svg><span data-tv-label="EXIT TV MODE">EXIT TV MODE</span></span></span></button></div>
     </header>
 
     <div class="d-main" id="dMain">
       <!-- LIST -->
       <section class="tv-list">
-        <div class="tv-list-head"><span class="t bi"><span class="bi-pt"><i class="flag flag-br"></i><span id="tv-list-label">Em transbordo</span></span><span class="bi-en"><i class="flag flag-us"></i><span id="tv-list-label-en">In transshipment</span></span></span></div>
+        <div class="tv-list-head"><span class="t bi"><span class="bi-pt"><i class="flag flag-br"></i><span id="tv-list-label">Em transbordo</span></span><span class="bi-en"><i class="flag flag-us"></i><span id="tv-list-label-en" data-tv-label="In transshipment">In transshipment</span></span></span></div>
         <div class="tv-list-body" id="tvListBody"></div>
       </section>
 
@@ -2698,13 +2699,13 @@ window.transbordoAccess = new Promise(function (unlock) {
                 <div class="det-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-name-en"></span></div>
               </div>
             </div>
-            <div class="det-line" id="d-supplierRow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 7h13l4 5v5a1 1 0 0 1-1 1h-1M3 7v10a1 1 0 0 0 1 1h1m0 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m6 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0M9 18h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="bi det-line-label"><span class="bi-pt"><i class="flag flag-br"></i><span>Fornecedor</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Supplier</span></span></span><span>: <b id="d-supplier"></b></span><span id="d-supplier-en" hidden></span></div>
+            <div class="det-line" id="d-supplierRow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 7h13l4 5v5a1 1 0 0 1-1 1h-1M3 7v10a1 1 0 0 0 1 1h1m0 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m6 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0M9 18h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="bi det-line-label"><span class="bi-pt"><i class="flag flag-br"></i><span>Fornecedor</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Supplier">Supplier</span></span></span><span>: <b id="d-supplier"></b></span><span id="d-supplier-en" hidden></span></div>
           </div>
           <div class="det-top-meta">
             <div class="d-docinfo" id="dDocInfo">
               <span>KSU Classe 10.4</span><i>|</i><span>F-05BR-SCA-234</span><i>|</i><span>Data de emissão / Issue date 20/08/2026</span><i>|</i><span>REV.0</span>
             </div>
-            <aside class="tv-transbordo-note" id="d-general-note" hidden><strong>Observação do transbordo</strong><p id="d-general-note-text"></p></aside>
+            <aside class="tv-transbordo-note" id="d-general-note" hidden><strong class="bi"><span class="bi-pt"><i class="flag flag-br"></i>Observação do transbordo</span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Transshipment note">Transshipment note</span></span></strong><p id="d-general-note-text"></p><span class="bi-data-en"><i class="flag flag-us"></i><span id="d-general-note-text-en"></span></span></aside>
           </div>
         </div>
 
@@ -2713,23 +2714,23 @@ window.transbordoAccess = new Promise(function (unlock) {
             <div class="det-top2">
               <article class="pkg" id="card-part">
                 <div class="pkg-figure" id="fig-part">
-                  <span class="pkg-tag p bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peça</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Part</span></span></span>
+                  <span class="pkg-tag p bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peça</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Part">Part</span></span></span>
                   <img id="d-partImg" class="pkg-photo" hidden alt="">
                   <div class="part-ph" id="d-partPh"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M12 2.6 21 7.5v9L12 21.4 3 16.5v-9L12 2.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.3 7.6 12 12.4l8.7-4.8M12 12.4v9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Imagem da peça</span></div>
                   <div class="slot-timer" id="st-part" hidden><svg viewBox="0 0 40 40"><circle class="stt" cx="20" cy="20" r="16"/><circle class="stf" cx="20" cy="20" r="16" id="stf-part"/></svg><span class="stn" id="stn-part">0</span></div>
                   <div class="img-dots" id="dots-part" hidden></div>
                 </div>
-                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peça</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Part</span></span></div><div class="pkg-name" id="d-name2"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-name2-en"></span></div></div>
+                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peça</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Part">Part</span></span></div><div class="pkg-name" id="d-name2"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-name2-en"></span></div></div>
               </article>
               <article class="pkg" id="card-divider">
                 <div class="pkg-figure" id="fig-divider">
-                  <span class="pkg-tag v bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Divisória</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Divider</span></span></span>
+                  <span class="pkg-tag v bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Divisória</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Divider">Divider</span></span></span>
                   <img id="d-divImg" class="pkg-photo" hidden alt="">
                   <div class="part-ph" id="d-divPh"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 4v16M15 4v16M3 12h18" stroke="currentColor" stroke-width="1.3"/></svg><span>Imagem da divisória</span></div>
                   <div class="slot-timer" id="st-divider" hidden><svg viewBox="0 0 40 40"><circle class="stt" cx="20" cy="20" r="16"/><circle class="stf" cx="20" cy="20" r="16" id="stf-divider"/></svg><span class="stn" id="stn-divider">0</span></div>
                   <div class="img-dots" id="dots-divider" hidden></div>
                 </div>
-                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Divisória</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Divider</span></span></div><div class="pkg-name" id="d-divType"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-divType-en"></span></div></div>
+                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Divisória</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Divider">Divider</span></span></div><div class="pkg-name" id="d-divType"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-divType-en"></span></div></div>
               </article>
             </div>
 
@@ -2738,7 +2739,7 @@ window.transbordoAccess = new Promise(function (unlock) {
               <div class="flow-line"></div>
               <article class="pkg" id="card-origin">
                 <div class="pkg-figure" id="fig-origin">
-                  <span class="pkg-tag o bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Origem</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Origin</span></span></span>
+                  <span class="pkg-tag o bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Origem</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Origin">Origin</span></span></span>
                   <img id="d-oImg" class="pkg-photo" hidden alt="">
                   <svg class="pkg-svg" viewBox="0 0 240 200">
                     <ellipse cx="135" cy="168" rx="92" ry="15" fill="rgba(11,16,32,.15)"/>
@@ -2751,12 +2752,12 @@ window.transbordoAccess = new Promise(function (unlock) {
                   <div class="slot-timer" id="st-origin" hidden><svg viewBox="0 0 40 40"><circle class="stt" cx="20" cy="20" r="16"/><circle class="stf" cx="20" cy="20" r="16" id="stf-origin"/></svg><span class="stn" id="stn-origin">0</span></div>
                   <div class="img-dots" id="dots-origin" hidden></div>
                 </div>
-                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Embalagem de origem</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Origin packaging</span></span></div><div class="pkg-name" id="d-oName"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-oName-en"></span></div></div>
+                <div class="pkg-info"><div class="pkg-kicker bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Embalagem de origem</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Origin packaging">Origin packaging</span></span></div><div class="pkg-name" id="d-oName"></div><div class="pkg-name-en bi-data-en"><i class="flag flag-us"></i><span id="d-oName-en"></span></div></div>
               </article>
-              <div class="flow-arrow" id="flow-arrow"><div class="arrow-badge"><svg class="arrow-ico" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="arrow-meta"><span class="t bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Transbordo</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Transfer</span></span></span></div></div>
+              <div class="flow-arrow" id="flow-arrow"><div class="arrow-badge"><svg class="arrow-ico" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="arrow-meta"><span class="t bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Transbordo</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Transfer">Transfer</span></span></span></div></div>
               <article class="pkg" id="card-dest">
                 <div class="pkg-figure" id="fig-dest">
-                  <span class="pkg-tag d bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Destino</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Destination</span></span></span>
+                  <span class="pkg-tag d bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Destino</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Destination">Destination</span></span></span>
                   <img id="d-dImg" class="pkg-photo" hidden alt="">
                   <svg class="pkg-svg" viewBox="0 0 240 200">
                     <ellipse cx="135" cy="168" rx="92" ry="15" fill="rgba(11,16,32,.18)"/>
@@ -2776,16 +2777,16 @@ window.transbordoAccess = new Promise(function (unlock) {
           <aside class="d-right">
             <div class="time-card">
               <div class="tc-fit">
-              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peças por caixa</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Pieces per box</span></span></span><span class="ts-v" id="d-qty"></span></div>
-              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Tempo médio por caixa</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Average time per box</span></span></span><span class="ts-v" id="d-time"></span></div>
-              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Caixas para transbordar</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Boxes to transship</span></span></span><span class="ts-v" id="d-boxes"></span></div>
-              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span id="d-workers-label-pt">Colaboradores</span></span><span class="bi-en"><i class="flag flag-us"></i><span id="d-workers-label-en">Team members</span></span></span><span class="ts-v" id="d-workers"></span></div>
+              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Peças por caixa</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Pieces per box">Pieces per box</span></span></span><span class="ts-v" id="d-qty"></span></div>
+              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Tempo médio por caixa</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Average time per box">Average time per box</span></span></span><span class="ts-v" id="d-time"></span></div>
+              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Caixas para transbordar</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Boxes to transship">Boxes to transship</span></span></span><span class="ts-v" id="d-boxes"></span></div>
+              <div class="time-sub"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span id="d-workers-label-pt">Colaboradores</span></span><span class="bi-en"><i class="flag flag-us"></i><span id="d-workers-label-en" data-tv-label="Team members">Team members</span></span></span><span class="ts-v" id="d-workers"></span></div>
               <div class="time-obs" id="d-obsWrap" hidden>
                 <svg class="to-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.4 19.4a1 1 0 0 1-.87 1.5H3.47a1 1 0 0 1-.87-1.5L12 3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.4v4.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.15" fill="currentColor"/></svg>
-                <div class="to-txt"><span class="to-lab bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Observação</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Note</span></span></span><span class="to-val" id="d-obs"></span><span class="to-val-en bi-data-en"><i class="flag flag-us"></i><span id="d-obs-en"></span></span></div>
+                <div class="to-txt"><span class="to-lab bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Observação</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Note">Note</span></span></span><span class="to-val" id="d-obs"></span><span class="to-val-en bi-data-en"><i class="flag flag-us"></i><span id="d-obs-en"></span></span></div>
               </div>
-              <div class="time-qr"><div class="qbox"><div id="qr"></div></div><span class="qtxt bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Aponte a câmera para abrir a ficha</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Point your camera to open the sheet</span></span></span></div>
-              <div class="time-sub tsx-hl"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Tempo total do código</span></span><span class="bi-en"><i class="flag flag-us"></i><span>Total time for this code</span></span></span><span class="ts-v" id="d-total">—</span></div>
+              <div class="time-qr"><div class="qbox"><div id="qr"></div></div><span class="qtxt bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Aponte a câmera para abrir a ficha</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Point your camera to open the sheet">Point your camera to open the sheet</span></span></span></div>
+              <div class="time-sub tsx-hl"><span class="ts-l bi"><span class="bi-pt"><i class="flag flag-br"></i><span>Tempo total do código</span></span><span class="bi-en"><i class="flag flag-us"></i><span data-tv-label="Total time for this code">Total time for this code</span></span></span><span class="ts-v" id="d-total">—</span></div>
               </div>
             </div>
           </aside>
@@ -2969,6 +2970,306 @@ window.transbordoAccess.then(function startTransbordo(){
     $all(".flag-us").forEach(function(n){n.innerHTML=FLAG_US;});
   }
 
+  const languages = ["en","es","de","zh-Hans"];
+  const tvLabels = {
+  "Open": [
+    "Abrir",
+    "Öffnen",
+    "打开"
+  ],
+  "PRIORITY": [
+    "PRIORIDAD",
+    "PRIORITÄT",
+    "优先"
+  ],
+  "EXIT TV MODE": [
+    "SALIR DEL MODO TV",
+    "TV-MODUS BEENDEN",
+    "退出电视模式"
+  ],
+  "PCP ITEMS": [
+    "ELEMENTOS DEL PCP",
+    "PCP-POSITIONEN",
+    "生产计划项目"
+  ],
+  "REGISTERED ITEMS": [
+    "ELEMENTOS REGISTRADOS",
+    "ERFASSTE POSITIONEN",
+    "已登记项目"
+  ],
+  "All registered items": [
+    "Todos los elementos registrados",
+    "Alle erfassten Positionen",
+    "所有已登记项目"
+  ],
+  "In transshipment": [
+    "En transbordo",
+    "In Umpackung",
+    "正在转包装"
+  ],
+  "Supplier": [
+    "Proveedor",
+    "Lieferant",
+    "供应商"
+  ],
+  "Part": [
+    "Pieza",
+    "Teil",
+    "零件"
+  ],
+  "Divider": [
+    "Separador",
+    "Trenneinsatz",
+    "隔板"
+  ],
+  "Origin": [
+    "Origen",
+    "Herkunft",
+    "来源"
+  ],
+  "Origin packaging": [
+    "Embalaje de origen",
+    "Ausgangsverpackung",
+    "原包装"
+  ],
+  "Destination": [
+    "Destino",
+    "Ziel",
+    "目的地"
+  ],
+  "Transfer": [
+    "Transbordo",
+    "Umpacken",
+    "转包装"
+  ],
+  "Pieces per box": [
+    "Piezas por caja",
+    "Teile pro Kiste",
+    "每箱件数"
+  ],
+  "Average time per box": [
+    "Tiempo medio por caja",
+    "Durchschnittszeit pro Kiste",
+    "每箱平均时间"
+  ],
+  "Boxes to transship": [
+    "Cajas por trasbordar",
+    "Umzupackende Kisten",
+    "待转包装箱数"
+  ],
+  "Team members": [
+    "Colaboradores",
+    "Mitarbeitende",
+    "工作人员"
+  ],
+  "Team member": [
+    "Colaborador",
+    "Mitarbeiter/in",
+    "工作人员"
+  ],
+  "Note": [
+    "Observación",
+    "Hinweis",
+    "备注"
+  ],
+  "Point your camera to open the sheet": [
+    "Apunte la cámara para abrir la ficha",
+    "Kamera auf den Code richten",
+    "扫描二维码打开资料"
+  ],
+  "Total time for this code": [
+    "Tiempo total del código",
+    "Gesamtzeit für diese Teilenummer",
+    "此零件编号的总时间"
+  ],
+  "stations": [
+    "puestos",
+    "Stationen",
+    "工位"
+  ],
+  "simultaneous": [
+    "simultáneo",
+    "parallel",
+    "同时"
+  ],
+  "sequential": [
+    "secuencial",
+    "nacheinander",
+    "依次"
+  ],
+  "Updated": [
+    "Actualizado",
+    "Aktualisiert",
+    "已更新"
+  ],
+  "Transshipment Control": [
+    "Control de transbordo",
+    "Umpacksteuerung",
+    "转包装管理"
+  ],
+  "In operation": [
+    "En operación",
+    "In Betrieb",
+    "运行中"
+  ],
+  "Demo mode": [
+    "Modo demostrativo",
+    "Demomodus",
+    "演示模式"
+  ],
+  "Transshipment note": [
+    "Observación del transbordo",
+    "Hinweis zum Umpacken",
+    "转包装备注"
+  ]
+};
+  const navLabels = {
+  "colaboradores": [
+    "Employees",
+    "Colaboradores",
+    "Mitarbeitende",
+    "员工"
+  ],
+  "pcp": [
+    "Production planning",
+    "Planificación de producción",
+    "Produktionsplanung",
+    "生产计划"
+  ],
+  "historico": [
+    "History",
+    "Historial",
+    "Verlauf",
+    "历史记录"
+  ],
+  "dash": [
+    "Dashboard",
+    "Panel de control",
+    "Übersicht",
+    "数据看板"
+  ],
+  "cadastro": [
+    "Register packaging",
+    "Registrar embalaje",
+    "Verpackung erfassen",
+    "包装登记"
+  ],
+  "lista": [
+    "Registered packaging",
+    "Embalajes registrados",
+    "Erfasste Verpackungen",
+    "已登记包装"
+  ],
+  "obsoletas": [
+    "Obsolete parts",
+    "Piezas obsoletas",
+    "Veraltete Teile",
+    "停用零件"
+  ],
+  "tv": [
+    "TV mode",
+    "Modo TV",
+    "TV-Modus",
+    "电视模式"
+  ]
+};
+  const languageKey = "transbordo.nav.secondLanguage";
+  const languageMenu = el("navLanguages");
+  const languageInputs = Array.from(languageMenu.querySelectorAll("input"));
+  const editorMenuAnchor = languageMenu.nextElementSibling;
+  let activeLanguage = "en", languageMode, rotationStart, languageTimer, languageRef;
+  function tvText(english){
+    const row = tvLabels[english];
+    return row && activeLanguage !== "en" ? row[languages.indexOf(activeLanguage)-1] : english;
+  }
+  function tvLabel(node, english){
+    node.dataset.tvLabel = english;
+    node.textContent = tvText(english);
+  }
+  function languageIcon(){
+    const icon = languageInputs[languages.indexOf(activeLanguage)].parentElement.querySelector("svg").cloneNode(true);
+    icon.setAttribute("class","flag");
+    icon.setAttribute("width","14"); icon.setAttribute("height","10");
+    return icon;
+  }
+  function refreshLanguage(){
+    clearTimeout(languageTimer);
+    const elapsed = Math.max(0,Date.now()-rotationStart);
+    const rotating = languageMode === "all";
+    activeLanguage = rotating ? languages[Math.floor(elapsed/10000)%languages.length] : languageMode;
+    const index = languages.indexOf(activeLanguage);
+    const selected = languageInputs.find(input=>input.value===languageMode);
+    selected.checked = true;
+    const badge = el("navLanguageCurrent");
+    const icon = languageIcon();
+    icon.setAttribute("width","23");icon.setAttribute("height","16");
+    badge.replaceChildren(icon);
+    if(rotating) badge.append(" Todas");
+    languageMenu.querySelector("summary").setAttribute("aria-label","Segunda língua: "+selected.parentElement.textContent.trim());
+    document.querySelectorAll("#edNav [data-translation]").forEach(node=>{
+      node.lang=activeLanguage;node.textContent=navLabels[node.dataset.translation][index];
+    });
+    el("display").querySelectorAll(".bi-en,.bi-data-en").forEach(row=>{
+      row.lang=activeLanguage;
+      const flag=row.querySelector(".flag");
+      if(flag)flag.replaceWith(languageIcon());
+    });
+    el("display").querySelectorAll("[data-tv-label]").forEach(node=>tvLabel(node,node.dataset.tvLabel));
+    el("display").querySelectorAll("[data-tv-source]").forEach(node=>biData(node.id.slice(0,-3),node.dataset.tvSource));
+    if(shownItem){updateTotalTime();updateTranslatedTimestamp(shownItem);}
+    if(document.body.dataset.view==="display"){tickClock();fitTimeCard();}
+    if(rotating)languageTimer=setTimeout(refreshLanguage,10000-elapsed%10000);
+  }
+  function applyMode(mode,start){
+    if(!languageInputs.some(input=>input.value===mode)) return;
+    if(mode===languageMode && (mode!=="all" || rotationStart===start)) return;
+    languageMode=mode;rotationStart=Number(start)||Date.now();
+    lsSet(languageKey,mode);lsSet(languageKey+".start",String(rotationStart));
+    refreshLanguage();
+  }
+  function moveLanguageMenu(){
+    const anchor=document.body.dataset.view==="display"?el("editFab"):editorMenuAnchor;
+    languageMenu.open=false;anchor.before(languageMenu);
+  }
+  function sendLanguageChoice(){
+    const pending=lsGet(languageKey+".pending");
+    if(!languageRef || !pending)return;
+    const preference=JSON.parse(pending);
+    window.__FB.setDoc(languageRef,preference).then(()=>{
+      if(lsGet(languageKey+".pending")===pending)lsSet(languageKey+".pending","");
+    }).catch(()=>toast("Idioma salvo neste aparelho. A sincronização com a TV está pendente."));
+  }
+  function connectLanguage(FB){
+    languageRef=FB.doc(FB.db,"paineis","tv_idioma");
+    FB.onSnapshot(languageRef,{includeMetadataChanges:true},snap=>{
+      if(!snap.exists() || snap.metadata?.hasPendingWrites || lsGet(languageKey+".pending")) return;
+      const pref=snap.data();applyMode(pref.mode,pref.start);
+    },()=>console.warn("Sincronização do idioma da TV indisponível"));
+    sendLanguageChoice();
+  }
+  function startLanguageMenu(){
+    const stored=lsGet(languageKey);
+    applyMode(languageInputs.some(input=>input.value===stored)?stored:"en",Number(lsGet(languageKey+".start")));
+    languageMenu.addEventListener("change",event=>{
+      if(!languageInputs.includes(event.target))return;
+      const mode=event.target.value,start=Date.now();
+      applyMode(mode,start);
+      lsSet(languageKey+".pending",JSON.stringify({mode,start}));sendLanguageChoice();
+      languageMenu.open=false;languageMenu.querySelector("summary").focus();
+    });
+    document.addEventListener("click",event=>{if(!languageMenu.contains(event.target))languageMenu.open=false;});
+    languageMenu.addEventListener("keydown",event=>{if(event.key==="Escape"){languageMenu.open=false;languageMenu.querySelector("summary").focus();}});
+    new MutationObserver(moveLanguageMenu).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+    window.addEventListener("online",sendLanguageChoice);
+    window.addEventListener("storage",event=>{
+      if(event.key===languageKey+".start")applyMode(lsGet(languageKey),Number(event.newValue));
+    });
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden && languageMode==="all")refreshLanguage();});
+  }
+  function updateTranslatedTimestamp(it){
+    el("d-updated-en").textContent=(it.updated||"").replace(/^Atualizado/i,tvText("Updated"));
+  }
+
   /* ===== tradução automática dos dados cadastrados (nome da peça, fornecedor, embalagens...) =====
      Usa a API pública MyMemory (precisa de internet no painel). Resultado fica em cache local
      pra não pedir de novo a mesma frase toda hora. Se não tiver internet, a linha em inglês
@@ -2977,12 +3278,12 @@ window.transbordoAccess.then(function startTransbordo(){
   var translateCache=(function(){try{return JSON.parse(lsGet(TRANSLATE_CACHE_KEY)||"{}");}catch(e){return {};}})();
   var translateInFlight={};
   function saveTranslateCache(){try{lsSet(TRANSLATE_CACHE_KEY,JSON.stringify(translateCache));}catch(e){}}
-  function fetchTranslation(text,cb){
+  function fetchTranslation(text,lang,cb){
     if(!navigator.onLine){cb(null);return;}
-    var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair=pt|en";
+    var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair=pt|"+(lang==="zh-Hans"?"zh-CN":lang);
     fetch(url).then(function(r){return r.json();}).then(function(data){
       var t=data&&data.responseData&&data.responseData.translatedText;
-      cb((t&&String(t).trim())?String(t).trim():null);
+      cb((Number(data.responseStatus)===200&&t&&String(t).trim())?String(t).trim():null);
     }).catch(function(){cb(null);});
   }
   /* aplica a tradução (cache ou pedindo pra API) num elemento id+"-en" a partir do texto em id.
@@ -2990,15 +3291,19 @@ window.transbordoAccess.then(function startTransbordo(){
   function biData(elId,ptText){
     var enNode=el(elId+"-en");if(!enNode)return;
     var txt=(ptText==null)?"":String(ptText).trim();
-    if(!txt){enNode.textContent="";return;}
-    if(translateCache[txt]){enNode.textContent=translateCache[txt];return;}
-    enNode.textContent="…";
-    if(translateInFlight[txt])return;
-    translateInFlight[txt]=true;
-    fetchTranslation(txt,function(result){
-      delete translateInFlight[txt];
-      if(result){translateCache[txt]=result;saveTranslateCache();}
-      var node=el(elId+"-en");if(node)node.textContent=result||"";
+    enNode.dataset.tvSource=txt;
+    const lang=activeLanguage, key=JSON.stringify([lang,txt]);
+    const local={"CONTROLE DE TRANSBORDO":"Transshipment Control","EM OPERAÇÃO":"In operation","MODO DEMONSTRATIVO":"Demo mode"}[txt.toUpperCase()];
+    if(!txt || local){enNode.textContent=local?tvText(local):"";return;}
+    const cached=translateCache[key] || (lang==="en" && Object.hasOwn(translateCache,txt) && translateCache[txt]);
+    if(cached){enNode.textContent=cached;return;}
+    enNode.textContent="";
+    if(translateInFlight[key]){translateInFlight[key].add(enNode);return;}
+    const waiting=translateInFlight[key]=new Set([enNode]);
+    fetchTranslation(txt,lang,function(result){
+      delete translateInFlight[key];
+      if(result){translateCache[key]=result;saveTranslateCache();}
+      waiting.forEach(node=>{if(activeLanguage===lang && node.dataset.tvSource===txt)node.textContent=result||"";});
     });
   }
   var KEY="sese_transbordo_v4", OLD3="sese_transbordo_v3", OLD2="sese_transbordo_v2", mem={};
@@ -3244,6 +3549,7 @@ window.transbordoAccess.then(function startTransbordo(){
   function connectFirebase(){
     if(!window.__FB){ setSyncStatus("Offline (local)", "warn"); return; }
     var FB = window.__FB;
+    connectLanguage(FB);
     FB_REF = FB.doc(FB.db, "paineis", "principal");
     setSyncStatus("Conectando...", "warn");
 
@@ -4381,13 +4687,14 @@ window.transbordoAccess.then(function startTransbordo(){
     var n=nWorkers(it.workers);
     /* mantem o bloco bilingue (PT em cima / EN embaixo) ao atualizar o rotulo do total */
     var labPT=(n>1)?("Tempo total do código · "+n+" colaboradores"):"Tempo total do código";
-    var labEN=(n>1)?("Total time for this code · "+n+" team members"):"Total time for this code";
-    if(it.pcpPostCount>1){labPT="Tempo total do código · "+it.pcpPostCount+" postos · "+(it.pcpSimultaneous?"simultâneo":"sequencial");labEN="Total time for this code · "+it.pcpPostCount+" stations · "+(it.pcpSimultaneous?"simultaneous":"sequential");}
+    if(it.pcpPostCount>1){labPT="Tempo total do código · "+it.pcpPostCount+" postos · "+(it.pcpSimultaneous?"simultâneo":"sequencial");}
     if(lab){
       lab.classList.add("bi");
       lab.innerHTML='<span class="bi-pt">'+FLAG_BR+'<span></span></span><span class="bi-en">'+FLAG_US+'<span></span></span>';
       lab.querySelector(".bi-pt>span:last-child").textContent=labPT;
-      lab.querySelector(".bi-en>span:last-child").textContent=labEN;
+      const totalRow=lab.querySelector(".bi-en");totalRow.lang=activeLanguage;
+      totalRow.firstElementChild.replaceWith(languageIcon());
+      totalRow.lastElementChild.textContent=tvText("Total time for this code")+(it.pcpPostCount>1?" · "+it.pcpPostCount+" "+tvText("stations")+" · "+tvText(it.pcpSimultaneous?"simultaneous":"sequential"):n>1?" · "+n+" "+tvText("Team members"):"");
     }
   }
 
@@ -4413,6 +4720,7 @@ window.transbordoAccess.then(function startTransbordo(){
     shownItem=it;
     var generalNote=String(it.transbordoObs||"").trim();
     el("d-general-note-text").textContent=generalNote;
+    biData("d-general-note-text",generalNote);
     el("d-general-note").hidden=!generalNote;
     applyPriorityUI(it);
     var _mb=el("d-mtmBtn");if(_mb)_mb.hidden=!(it.mtm&&String(it.mtm).trim());
@@ -4454,7 +4762,7 @@ window.transbordoAccess.then(function startTransbordo(){
       var names=it.pcpRowId&&Array.isArray(it.pcpPeopleNames)?it.pcpPeopleNames.filter(Boolean):[],count=it.pcpRowId?Number(it.workers):nWorkers(it.workers),value=names.length?names.join(" | "):(it.pcpRowId&&!count?"":String(count||1)),node=el("d-workers");
       if(node)node.classList.toggle("is-names",names.length>0);
       var pt=el("d-workers-label-pt"),en=el("d-workers-label-en"),plural=names.length?names.length>1:count>1;
-      if(pt)pt.textContent=plural?"Colaboradores":"Colaborador";if(en)en.textContent=plural?"Team members":"Team member";
+      if(pt)pt.textContent=plural?"Colaboradores":"Colaborador";if(en)tvLabel(en,plural?"Team members":"Team member");
       setTvField("d-workers",value,".time-sub");
       if(node&&names.length&&count>0){
         var total=document.createElement("strong");
@@ -4464,7 +4772,7 @@ window.transbordoAccess.then(function startTransbordo(){
     })();
     updateTotalTime();fitTimeCard();
     el("d-updated").textContent=it.updated||"";
-    (function(){var en=el("d-updated-en");if(en)en.textContent=(it.updated||"").replace(/^Atualizado/,"Updated");})();
+    updateTranslatedTimestamp(it);
     setImg("d-partImg",getSlotImages(it,"part")[0]||"","d-partPh");setImg("d-divImg",getSlotImages(it,"divider")[0]||"","d-divPh");
     setImg("d-oImg",getSlotImages(it,"origin")[0]||"",null);
     setImg("d-dImg",getSlotImages(it,"dest")[0]||"",null);
@@ -4608,7 +4916,7 @@ window.transbordoAccess.then(function startTransbordo(){
     var d=new Date(),p=function(n){return(n<10?"0":"")+n;};
     var hora=p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
     node.textContent=(DIAS_SEMANA[d.getDay()]+", "+hora).toLocaleUpperCase("pt-BR");
-    if(nodeEn)nodeEn.textContent=(DIAS_SEMANA_EN[d.getDay()]+", "+hora).toUpperCase();
+    if(nodeEn)nodeEn.textContent=(d.toLocaleDateString(activeLanguage,{weekday:"long"})+", "+hora).toUpperCase();
   }
   function startClock(){stopClock();tickClock();clockTimer=setInterval(tickClock,1000);}
   function stopClock(){if(clockTimer){clearInterval(clockTimer);clockTimer=null;}}
@@ -6389,9 +6697,9 @@ window.transbordoAccess.then(function startTransbordo(){
     el("pcpDemoState").textContent=enabled?"Ligado":"Desligado";
     el("pcpDemoDescription").textContent=enabled?"A TV exibe todos os itens cadastrados e ignora os dados do PCP. Desligue para voltar ao planejamento.":"A TV exibe cada peça selecionada no PCP. Ligue para exibir todos os itens cadastrados, independentemente do planejamento.";
     el("d-count-label").textContent=enabled?"ITENS CADASTRADOS":"ITENS DO PCP";
-    el("d-count-label-en").textContent=enabled?"REGISTERED ITEMS":"PCP ITEMS";
+    tvLabel(el("d-count-label-en"),enabled?"REGISTERED ITEMS":"PCP ITEMS");
     el("tv-list-label").textContent=enabled?"Todos os cadastrados":"Em transbordo";
-    el("tv-list-label-en").textContent=enabled?"All registered items":"In transshipment";
+    tvLabel(el("tv-list-label-en"),enabled?"All registered items":"In transshipment");
     updateHeaderTexts();demoSyncStatus();
   }
   function demoSyncStatus(){
@@ -6792,6 +7100,7 @@ var PCP_PDF_FONTS={"regular":{"name":"BitstreamVeraSans-Roman","data":"AAEAAAARA
   /* boot */
   setLogo(state.settings.logo);updateHeaderTexts();setPauseIcon();
   paintFlags();
+  startLanguageMenu();
   renderEditorList();populateForm();
   themeBoot();demoBoot();pcpBoot();watchTimeCard();
   if(/[?&]tv=1/.test(location.search)){enterDisplay();}
@@ -6819,85 +7128,6 @@ var PCP_PDF_FONTS={"regular":{"name":"BitstreamVeraSans-Roman","data":"AAEAAAARA
   if(document.readyState === "complete")autoGrowAll();
 });
 </script>
-<script>
-(function(){
-  const menu = document.getElementById("navLanguages");
-  const options = Array.from(menu.querySelectorAll("input"));
-  const translations = {
-  "colaboradores": [
-    "Employees",
-    "Colaboradores",
-    "Mitarbeitende",
-    "员工"
-  ],
-  "pcp": [
-    "Production planning",
-    "Planificación de producción",
-    "Produktionsplanung",
-    "生产计划"
-  ],
-  "historico": [
-    "History",
-    "Historial",
-    "Verlauf",
-    "历史记录"
-  ],
-  "dash": [
-    "Dashboard",
-    "Panel de control",
-    "Übersicht",
-    "数据看板"
-  ],
-  "cadastro": [
-    "Register packaging",
-    "Registrar embalaje",
-    "Verpackung erfassen",
-    "包装登记"
-  ],
-  "lista": [
-    "Registered packaging",
-    "Embalajes registrados",
-    "Erfasste Verpackungen",
-    "已登记包装"
-  ],
-  "obsoletas": [
-    "Obsolete parts",
-    "Piezas obsoletas",
-    "Veraltete Teile",
-    "停用零件"
-  ],
-  "tv": [
-    "TV mode",
-    "Modo TV",
-    "TV-Modus",
-    "电视模式"
-  ]
-};
-  const key = "transbordo.nav.secondLanguage";
-  function selectLanguage(option){
-    const index = options.indexOf(option);
-    option.checked = true;
-    const flag = option.parentElement.querySelector("svg").cloneNode(true);
-    document.getElementById("navLanguageCurrent").replaceChildren(flag);
-    menu.querySelector("summary").setAttribute("aria-label","Escolher segunda língua. Atual: " + option.parentElement.innerText.trim());
-    document.querySelectorAll("#edNav [data-translation]").forEach(function(label){
-      label.lang = option.value;
-      label.textContent = translations[label.dataset.translation][index];
-    });
-  }
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  selectLanguage(options.find(option => option.value === saved) || options[0]);
-  menu.addEventListener("change",function(event){
-    if(!options.includes(event.target)) return;
-    selectLanguage(event.target);
-    try { localStorage.setItem(key,event.target.value); } catch {}
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  });
-  document.addEventListener("click",event => { if(menu.open && !menu.contains(event.target)) menu.open=false; });
-  menu.addEventListener("keydown",event => { if(event.key==="Escape"){menu.open=false;menu.querySelector("summary").focus();} });
-})();
-</script>
+
 </body>
 </html>

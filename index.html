@@ -2047,6 +2047,24 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
 <style>.catalog-item .ei-foot{flex-wrap:wrap}.catalog-item .catalog-delete{color:#a42121;border-color:#c47c7c}html[data-theme="dark"] .catalog-item .catalog-delete{color:#ffb9b9;border-color:#ad7272}</style>
 <style>#d-workers strong{display:block;margin-top:.3em;color:var(--ink);font-size:1em}.time-sub:has(#d-workers){flex-direction:column;align-items:stretch}body #d-workers,body[data-lay] #d-workers.is-names{display:block;max-width:100%;text-align:right}</style>
 <style>.sync-review{border:2px solid #e29435;background:#fff4df;color:#442500;padding:14px;border-radius:12px;margin:12px 0;white-space:normal}.sync-review p{margin:0 0 10px;font-size:14px}.sync-review button{margin:4px;background:#fff!important;color:#442500!important;border-color:#bb7b2e!important}body[data-view="display"] #sync-badge{font-size:12px!important;top:auto!important;bottom:10px!important;right:10px!important}</style>
+<style>
+@media screen {
+  #pgPCP td.pcp-desc-cell{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .pcp-piece-copy{min-width:0;flex:1}
+  #pgPCP .pcp-priority-cell{display:none}
+  .pcp-piece-actions{display:flex;align-items:center;gap:8px;flex:none}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn{padding:0;width:44px;height:48px;background:transparent;border:0;color:var(--muted);border-radius:8px}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn svg{width:38px;height:38px}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn span{display:none}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true] svg{fill:#bd322a;stroke:white;background:#bd322a;clip-path:polygon(50% 6%,96% 90%,4% 90%);color:white}
+  #pgPCP .pcp-run-btn,.pcp-run-btn[data-start]{position:relative;display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;margin:8px 0 0;padding:0;border-radius:50%;border:3px double currentColor;background:#166442;color:white;cursor:pointer;font:700 14px/1.15 var(--sans)}
+  #pgPCP .pcp-run-btn[data-running=true],.pcp-run-btn[data-running=true][data-start]{background:#9d3333}
+  .pcp-run-btn::before{content:"";position:absolute;top:-8px;left:calc(50% - 7px);width:14px;height:6px;background:#778493;border-radius:2px}
+  .pcp-run-btn::after{content:attr(data-elapsed);margin-top:2px;font:600 10px/1.2 monospace}
+  .pcp-piece-actions button:focus-visible{outline:3px solid #488cff;outline-offset:2px}
+  @media(max-width:420px){.pcp-piece-actions{flex-direction:column;gap:0} #pgPCP td.pcp-desc-cell{align-items:flex-start}}
+}
+</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -5596,11 +5614,11 @@ window.transbordoAccess.then(function startTransbordo(){
     var tr=document.createElement("tr");tr.className="pcp-row";tr.dataset.rowId=row.id;
     tr.innerHTML='<td class="pcp-cell pcp-row-no"><label class="pcp-mobile-label">Ordem</label><input class="pcp-seq-input" type="number" inputmode="numeric" min="1" step="1" required autocomplete="off"><small>Editar ordem</small></td>'+
       '<td class="pcp-cell pcp-code-cell"><label class="pcp-mobile-label">Código da peça</label><input class="pcp-code-input" data-pcp="code" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="Código ou descrição"><div class="pcp-part-results" role="listbox" aria-label="Peças cadastradas" hidden></div><small data-msg="code">Selecione no cadastro</small></td>'+
-      '<td class="pcp-cell pcp-desc-cell"><span class="pcp-mobile-label">Descrição da peça</span><span class="pcp-readonly pcp-desc" data-out="description">—</span><small data-out="base">Preenchida pelo código</small><select data-pcp="itemId" hidden></select></td>'+
+      '<td class="pcp-cell pcp-desc-cell"><div class="pcp-piece-copy"><span class="pcp-mobile-label">Descrição da peça</span><span class="pcp-readonly pcp-desc" data-out="description">—</span><small data-out="base">Preenchida pelo código</small><select data-pcp="itemId" hidden></select></div></td>'+
       '<td class="pcp-cell pcp-qty-cell"><div><span class="pcp-mobile-label">Peças por caixa</span><span class="pcp-readonly" data-out="qty">—</span><small>Do cadastro</small></div><div><label class="pcp-mobile-label">Peças na embalagem de origem</label><input data-pcp="sourcePieces" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div><div><span class="pcp-mobile-label">Caixas calculadas</span><output class="pcp-readonly" data-out="sourceBoxes"></output><select class="pcp-source-target" aria-label="Posto de destino das caixas calculadas" hidden></select><button type="button" class="btn btn-ghost pcp-source-send">↓ Usar nas caixas</button></div></td>'+
       '<td class="pcp-cell pcp-stations-cell" colspan="2"><div class="pcp-station-controls"><div class="pcp-post-count"><label>Quantidade de postos</label><input data-pcp="postCount" type="number" inputmode="numeric" min="1" max="99" step="1" required><small data-msg="postCount"></small></div><span class="pcp-simultaneous" aria-live="polite">1 posto</span></div><small class="pcp-mode-hint"></small><div class="pcp-stations-list"></div></td>'+
       '<td class="pcp-cell pcp-total-cell"><span class="pcp-mobile-label">Tempo total</span><output class="pcp-readonly pcp-row-time" data-out="time">—</output><small data-out="timeHint">Aguardando dados</small></td>'+
-      '<td class="pcp-cell pcp-priority-cell"><span class="pcp-mobile-label">Prioridade</span><button type="button" class="pcp-priority-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prioridade</span></button><small class="pcp-priority-hint">Clique para marcar</small></td>'+
+      '<td class="pcp-cell pcp-priority-cell"><span class="pcp-mobile-label">Prioridade</span><button type="button" class="pcp-priority-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 22 21H2Z M12 9v5 M12 17v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prioridade</span></button><small class="pcp-priority-hint">Clique para marcar</small></td>'+
       '<td class="pcp-remove-cell"><button type="button" class="pcp-remove" title="Remover linha"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Remover</button></td>';
     var calculator=document.createElement("section");
     calculator.className="pcp-calculator";
@@ -5663,10 +5681,14 @@ window.transbordoAccess.then(function startTransbordo(){
       var idx=pcpPlan.rows.indexOf(row);if(idx<0)return;pcpPlan.rows.splice(idx,1);if(!pcpPlan.rows.length)pcpPlan.rows.push(pcpBlankRow());pcpRenderRows();pcpQueueSave();
       var focus=el("pcpRows").children[Math.min(idx,pcpPlan.rows.length-1)];if(focus)focus.querySelector('[data-pcp="code"]').focus();
     });
-    var run=document.createElement("button");run.type="button";run.className="pcp-run-btn";run.textContent="Start · Iniciar";run.disabled=!execReady;
+    var run=document.createElement("button");run.type="button";run.className="pcp-run-btn";run.textContent="Start";updateStopwatch(run,0);run.disabled=!execReady;
     run.onclick=function(){execAction(row.id,execActive(row.id));};
     var info=document.createElement("span");info.className="pcp-run-state";
-    tr.querySelector(".pcp-priority-cell").prepend(run,info);
+    var actions=document.createElement("div");
+    actions.className="pcp-piece-actions";
+    actions.append(run,tr.querySelector(".pcp-priority-btn"));
+    tr.querySelector(".pcp-piece-copy").append(info);
+    tr.querySelector(".pcp-desc-cell").append(actions);
     return tr;
   }
   function pcpRenderStations(row,tr){
@@ -6019,10 +6041,15 @@ window.transbordoAccess.then(function startTransbordo(){
     if(r.boxSource==="method"&&r.method)body.append(histElement("h4","","Estimativa pelo método"),histElement("p","",pcpFormat(productiveSeconds(r))+" s de produção"+(r.lunchSeconds?" ("+pcpFormat(r.lunchSeconds/60)+" min de intervalo descontados)":"")+" ÷ "+pcpFormat(r.method.secondsPerPiece)+" s/peça ÷ "+pcpFormat(r.method.piecesPerBox)+" peças/caixa."));
     return body;
   }
+  function updateStopwatch(button,start){
+    var seconds=start?Math.max(0,Math.floor((Date.now()-start)/1000)):0;
+    button.dataset.elapsed=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(value=>String(value).padStart(2,"0")).join(":");
+  }
   function execStopButton(run){
-    var button=histElement("button","pcp-run-btn",execBusy.has(run.rowId)?"Salvando…":"Stop · Encerrar");
+    var button=histElement("button","pcp-run-btn",execBusy.has(run.rowId)?"Salvando":"Stop");
     button.type="button";
     button.dataset.running="true";
+    button.dataset.start=run.start;updateStopwatch(button,run.start);
     button.setAttribute("aria-label","Stop · Encerrar transbordo de "+run.code);
     button.disabled=!(execReady||runLocalReady)||execBusy.has(run.rowId);
     button.onclick=function(){execAction(run.rowId,run);};
@@ -6055,9 +6082,11 @@ window.transbordoAccess.then(function startTransbordo(){
       var rowId=tr.dataset.rowId,active=execActive(rowId);
       var button=tr.querySelector(".pcp-run-btn");
       if(!button)return;
-      button.textContent=execBusy.has(rowId)?"Salvando…":active?"Stop · Encerrar":"Start · Iniciar";
+      button.textContent=execBusy.has(rowId)?"Salvando":active?"Stop":"Start";
       button.disabled=!(execReady||runLocalReady)||execBusy.has(rowId);
       button.dataset.running=String(!!active);
+      button.dataset.start=active?active.start:"";updateStopwatch(button,active&&active.start);
+      button.setAttribute("aria-label",(active?"Encerrar":"Iniciar")+" transbordo da linha "+(tr.rowIndex||1));
       tr.querySelector(".pcp-run-state").textContent=active?active.code+" · Em andamento desde "+execTime(active.start):"";
     });
     if(document.body.dataset.page==="historico")paintRunHistory();
@@ -6212,6 +6241,9 @@ window.transbordoAccess.then(function startTransbordo(){
     },function(){execReady=false;execPaint();el("pcpRunStatus").textContent="Não foi possível acessar os registros no Firebase.";});
   }
   function pcpBoot(){
+    setInterval(function(){
+      if(!document.hidden)document.querySelectorAll('.pcp-run-btn[data-running="true"]').forEach(button=>updateStopwatch(button,Number(button.dataset.start)));
+    },1000);
     runStore().catch(()=>{});execConnect();
     window.addEventListener("offline",function(){execReady=false;execPaint();});
     window.addEventListener("online",runFlush);

@@ -2053,12 +2053,11 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
   .pcp-piece-copy{min-width:0;flex:1}
   #pgPCP .pcp-priority-cell{display:none}
   .pcp-piece-actions{display:flex;align-items:center;gap:8px;flex:none}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:66px;padding:4px 14px 4px 8px;border:2px solid #ca2632;border-radius:10px;background:#fff4f4;color:#a31825;font:800 17px/1.1 var(--sans)}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn svg{width:54px;height:54px;color:#c91d2c}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn span{display:block}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true]{background:#ba1424;color:#fff;border-color:#ff8a94}
-  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true] svg{color:white}
-  @media(max-width:680px){#pgPCP .pcp-piece-actions .pcp-priority-btn{flex-direction:column;gap:2px;padding:4px 6px;font-size:13px} #pgPCP .pcp-piece-actions{gap:6px}}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;padding:6px 12px;border:2px solid #da2638;border-radius:12px;background:#fff6f6;color:#a20f21;font:800 18px/1.1 var(--sans)}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn svg{display:block;width:76px;height:68px}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn span{display:block;color:inherit}
+  #pgPCP .pcp-piece-actions .pcp-priority-btn[aria-pressed=true]{background:#8e1021;color:#fff;border-color:#ff8896}
+  @media(max-width:680px){#pgPCP .pcp-piece-actions .pcp-priority-btn{padding:5px;font-size:15px} #pgPCP .pcp-piece-actions{gap:6px}}
   #pgPCP .pcp-run-btn,.pcp-run-btn[data-start]{position:relative;display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;margin:8px 0 0;padding:0;border-radius:50%;border:3px double currentColor;background:#166442;color:white;cursor:pointer;font:700 14px/1.15 var(--sans)}
   #pgPCP .pcp-run-btn[data-running=true],.pcp-run-btn[data-running=true][data-start]{background:#9d3333}
   .pcp-run-btn::before{content:"";position:absolute;top:-8px;left:calc(50% - 7px);width:14px;height:6px;background:#778493;border-radius:2px}
@@ -5620,7 +5619,7 @@ window.transbordoAccess.then(function startTransbordo(){
       '<td class="pcp-cell pcp-qty-cell"><div><span class="pcp-mobile-label">Peças por caixa</span><span class="pcp-readonly" data-out="qty">—</span><small>Do cadastro</small></div><div><label class="pcp-mobile-label">Peças na embalagem de origem</label><input data-pcp="sourcePieces" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div><div><span class="pcp-mobile-label">Caixas calculadas</span><output class="pcp-readonly" data-out="sourceBoxes"></output><select class="pcp-source-target" aria-label="Posto de destino das caixas calculadas" hidden></select><button type="button" class="btn btn-ghost pcp-source-send">↓ Usar nas caixas</button></div></td>'+
       '<td class="pcp-cell pcp-stations-cell" colspan="2"><div class="pcp-station-controls"><div class="pcp-post-count"><label>Quantidade de postos</label><input data-pcp="postCount" type="number" inputmode="numeric" min="1" max="99" step="1" required><small data-msg="postCount"></small></div><span class="pcp-simultaneous" aria-live="polite">1 posto</span></div><small class="pcp-mode-hint"></small><div class="pcp-stations-list"></div></td>'+
       '<td class="pcp-cell pcp-total-cell"><span class="pcp-mobile-label">Tempo total</span><output class="pcp-readonly pcp-row-time" data-out="time">—</output><small data-out="timeHint">Aguardando dados</small></td>'+
-      '<td class="pcp-cell pcp-priority-cell"><span class="pcp-mobile-label">Prioridade</span><button type="button" class="pcp-priority-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 22 21H2Z M12 9v5 M12 17v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prioridade</span></button><small class="pcp-priority-hint">Clique para marcar</small></td>'+
+      '<td class="pcp-cell pcp-priority-cell"><span class="pcp-mobile-label">Prioridade</span><button type="button" class="pcp-priority-btn" aria-pressed="false"><svg viewBox="0 0 76 68" aria-hidden="true"><path d="M38 3 73 64H3Z" fill="#e51c32" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M38 23v19" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="38" cy="53" r="4" fill="#fff"/></svg><span>PRIORIDADE</span></button><small class="pcp-priority-hint">Clique para marcar</small></td>'+
       '<td class="pcp-remove-cell"><button type="button" class="pcp-remove" title="Remover linha"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Remover</button></td>';
     var calculator=document.createElement("section");
     calculator.className="pcp-calculator";
@@ -5760,7 +5759,6 @@ window.transbordoAccess.then(function startTransbordo(){
     tr.classList.toggle("pcp-priority",priority);button.setAttribute("aria-pressed",String(priority));
     button.setAttribute("aria-label",(priority?"Remover prioridade da":"Marcar prioridade na")+" linha "+(index+1));
     button.title=priority?"Remover prioridade":"Marcar como prioridade";
-    button.querySelector("span").textContent=priority?"PRIORIDADE ATIVA":"PRIORIDADE";
     tr.querySelector(".pcp-priority-hint").textContent=priority?"Prioridade ativa":"Clique para marcar";
     tr.querySelector(".pcp-remove").setAttribute("aria-label","Remover linha "+(index+1));
     Object.keys(inputNames).forEach(function(k){tr.querySelector('[data-pcp="'+k+'"]').setAttribute("aria-label",inputNames[k]+", linha "+(index+1));});

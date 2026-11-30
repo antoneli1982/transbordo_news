@@ -6147,6 +6147,18 @@ window.transbordoAccess.then(function startTransbordo(){
       dialog.showModal();
     });
   }
+  function removeStoppedRow(active){
+    var index=pcpPlan.rows.findIndex(function(row){return row.id===active.rowId;});
+    if(index<0)return;
+    var row=pcpPlan.rows[index];
+    if(active.catalogId&&row.itemId&&active.catalogId!==row.itemId)return;
+    if(pcpSearchKey(row.code)!==pcpSearchKey(active.code))return;
+    pcpPlan.rows.splice(index,1);
+    if(!pcpPlan.rows.length)pcpPlan.rows.push(pcpBlankRow());
+    pcpChanged=true;
+    pcpRenderRows();
+    pcpSave();
+  }
   async function execAction(rowId,active){
     if(!(execReady||runLocalReady)||execBusy.has(rowId))return;
     var FB=window.__FB,record,actual,when=Date.now();
@@ -6163,6 +6175,7 @@ window.transbordoAccess.then(function startTransbordo(){
     try{
       if(!execReady||!navigator.onLine||Object.values(runQueue).some(op=>op.run.rowId===rowId)){
         await runSaveLocal(rowId,active,record,actual);
+        if(active)removeStoppedRow(active);
         toast("Registro salvo neste aparelho.");return;
       }
       var lock=FB.doc(FB.db,"paineis","runLock_"+rowId);
@@ -6176,10 +6189,11 @@ window.transbordoAccess.then(function startTransbordo(){
           tx.set(lock,{runId:record.id});tx.set(FB.doc(FB.db,"paineis",record.id),record);
         }
       });
+      if(active)removeStoppedRow(active);
       toast(active?"Transbordo encerrado e total registrado.":"Início do transbordo registrado.");
     }catch(e){
       if((e.code==="unavailable"||!navigator.onLine)&&runLocalReady){
-        try{await runSaveLocal(rowId,active,record,actual);toast("Registro salvo neste aparelho.");}
+        try{await runSaveLocal(rowId,active,record,actual);if(active)removeStoppedRow(active);toast("Registro salvo neste aparelho.");}
         catch(localError){toast(localError.message||"Falha ao salvar neste aparelho.");}
       }else toast(e.message==="estado"?"A situação deste transbordo já mudou em outro computador.":"Falha ao registrar. Confira a conexão e tente novamente.");}
     finally{execBusy.delete(rowId);execPaint();}

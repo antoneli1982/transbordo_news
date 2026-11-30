@@ -2066,6 +2066,22 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
   @media(max-width:420px){.pcp-piece-actions{flex-direction:column;gap:0} #pgPCP td.pcp-desc-cell{align-items:flex-start}}
 }
 </style>
+<style>
+@media screen {
+  #pgPCP .pcp-main { max-width:none; padding-inline:clamp(12px,2vw,48px); box-sizing:border-box }
+  #pgPCP .pcp-heading, #pgPCP .pcp-heading-actions { flex-wrap:wrap }
+  #pgPCP .pcp-heading-actions { max-width:100%; flex-shrink:1 }
+  #pgPCP .pcp-row, #pgPCP .pcp-piece-copy { min-width:0; overflow-wrap:anywhere }
+  #pgPCP td.pcp-desc-cell { flex-wrap:wrap }
+  #pgPCP .pcp-piece-copy { flex:1 1 18rem }
+  #pgPCP .pcp-piece-actions { margin-inline-start:auto; max-width:100%; flex-flow:row wrap }
+  @media (max-width:680px) {
+    #pgPCP .pcp-piece-actions { margin-inline-start:0 }
+    #pgPCP .pcp-heading-actions .btn { flex:1 1 9rem }
+    #pgPCP .pcp-row { padding-inline:clamp(8px,2vw,14px) }
+  }
+}
+</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -4574,7 +4590,7 @@ window.transbordoAccess.then(function startTransbordo(){
   function startClock(){stopClock();tickClock();clockTimer=setInterval(tickClock,1000);}
   function stopClock(){if(clockTimer){clearInterval(clockTimer);clockTimer=null;}}
   function exitFs(){try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);}catch(e){}}
-  function computeLay(){var big=window.matchMedia("(min-width:1000px) and (orientation:landscape)").matches||isFs();document.body.dataset.lay=(document.body.dataset.view==="display"&&big)?"tv":"flow";applyScale();}
+  function computeLay(){var big=window.matchMedia("(min-width:1000px) and (orientation:landscape), (min-width:760px) and (min-height:480px) and (orientation:landscape)").matches;document.body.dataset.lay=(document.body.dataset.view==="display"&&big)?"tv":"flow";applyScale();}
   function fitTimeCard(){
     var card=document.querySelector(".time-card");if(!card)return;
     var fit=card.querySelector(".tc-fit");if(!fit)return;

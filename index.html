@@ -2103,6 +2103,52 @@ body[data-lay="tv"] .tv-transbordo-note p{font-size:clamp(20px,1.75vw,34px);line
 #navLanguages label{cursor:pointer;padding:7px 2px}#navLanguages small{font-weight:400}
 </style>
 <style>#display #navLanguages{flex:0 0 auto;z-index:5}#display #navLanguages fieldset{position:absolute;top:100%;right:0;background:var(--card,#fff)}#navLanguageCurrent{white-space:nowrap}</style>
+<style>
+  /* Cores das etapas do cadastro, nos temas claro e escuro. */
+  #pgCadastro [data-cadastro-step="part"] {
+    --cad-step-light: #1d4ed8;
+    --cad-step-dark: #93c5fd;
+  }
+  #pgCadastro [data-cadastro-step="origin"] {
+    --cad-step-light: #92400e;
+    --cad-step-dark: #fbbf24;
+  }
+  #pgCadastro [data-cadastro-step="destination"] {
+    --cad-step-light: #047857;
+    --cad-step-dark: #6ee7b7;
+  }
+  #pgCadastro [data-cadastro-step="divider"] {
+    --cad-step-light: #6d28d9;
+    --cad-step-dark: #c4b5fd;
+  }
+  #pgCadastro [data-cadastro-step="transfer"] {
+    --cad-step-light: #9d174d;
+    --cad-step-dark: #f9a8d4;
+  }
+
+  #pgCadastro:not(.is-obsolete) [data-cadastro-step] {
+    --cad-step-accent: var(--cad-step-light);
+    --cad-step-badge-ink: #fff;
+    background: var(--card);
+    background: color-mix(in srgb, var(--cad-step-accent) 9%, var(--card));
+    border-inline-start: 5px solid var(--cad-step-accent);
+  }
+  html[data-theme="dark"] #pgCadastro:not(.is-obsolete) [data-cadastro-step] {
+    --cad-step-accent: var(--cad-step-dark);
+    --cad-step-badge-ink: #111827;
+  }
+  #pgCadastro:not(.is-obsolete) [data-cadastro-step] .step-head {
+    border-bottom-color: color-mix(in srgb, var(--cad-step-accent) 30%, var(--card));
+  }
+  #pgCadastro:not(.is-obsolete) [data-cadastro-step] .step-head h2 {
+    color: var(--cad-step-accent);
+  }
+  #pgCadastro:not(.is-obsolete) [data-cadastro-step] .step-num {
+    background: var(--cad-step-accent);
+    border-color: var(--cad-step-accent);
+    color: var(--cad-step-badge-ink);
+  }
+</style>
 </head>
 <body data-view="editor" data-lay="flow" data-page="pcp">
 <main id="accessGate" aria-labelledby="accessTitle">
@@ -2498,7 +2544,7 @@ window.transbordoAccess = new Promise(function (unlock) {
           <p class="sec-title">Fluxo do processo<span>Cadastre na ordem: peça → embalagem de origem → embalagem de destino</span></p>
 
           <!-- ETAPA 1 — PEÇA -->
-          <div class="group span step">
+          <div class="group span step" data-cadastro-step="part">
             <div class="step-head"><span class="step-num">1</span><h2>Peça</h2>
           <button type="button" class="btn btn-ghost btn-sm obsolete-toggle" id="btnObsolete" aria-pressed="false">Gerar Obsolescência</button>
             </div>
@@ -2538,7 +2584,7 @@ window.transbordoAccess = new Promise(function (unlock) {
           </div>
 
           <!-- ETAPA 2 — EMBALAGEM DE ORIGEM -->
-          <div class="group span step">
+          <div class="group span step" data-cadastro-step="origin">
             <div class="step-head"><span class="step-num">2</span><h2>Embalagem de origem</h2></div>
             <div class="step-grid">
               <div class="step-data">
@@ -2561,7 +2607,7 @@ window.transbordoAccess = new Promise(function (unlock) {
           </div>
 
           <!-- ETAPA 3 — EMBALAGEM DE DESTINO -->
-          <div class="group span step">
+          <div class="group span step" data-cadastro-step="destination">
             <div class="step-head"><span class="step-num">3</span><h2>Embalagem de destino</h2></div>
             <div class="step-grid">
               <div class="step-data">
@@ -2586,7 +2632,7 @@ window.transbordoAccess = new Promise(function (unlock) {
           <p class="sec-title">Complementos</p>
 
           <!-- DIVISÓRIA -->
-          <div class="group span step">
+          <div class="group span step" data-cadastro-step="divider">
             <div class="step-head"><span class="step-num alt">+</span><h2>Divisória</h2></div>
             <div class="step-grid">
               <div class="step-data">
@@ -2611,7 +2657,7 @@ window.transbordoAccess = new Promise(function (unlock) {
           <p class="sec-title">Parâmetros da embalagem<span>Caixas, colaboradores e sequência da TV são definidos no PCP · Planejamento</span></p>
 
           <!-- TRANSBORDO -->
-          <div class="group span step">
+          <div class="group span step" data-cadastro-step="transfer">
             <div class="step-head"><span class="step-num alt">⚙</span><h2>Transbordo</h2></div>
             <div class="row2">
               <div class="field">
